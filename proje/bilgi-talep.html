@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bilgi Talep Formu — [PROGRAM ADI] | Meslek Yüksekokulu</title>
+  <link rel="stylesheet" href="kurumsal.css">
+  <link rel="stylesheet" href="bolum.css">
+</head>
+<body>
+
+  <!--
+    ŞABLON KURALLARI
+    - "KURUMSAL ALAN" olarak işaretli bölümlerin yapısı değiştirilemez.
+      Yalnızca [PROGRAM ADI] yer tutucularını doldurun (Bul/Değiştir ile 6 dosyada birden).
+    - Program menüsündeki bağlantılar ve aria-current hazır; dokunmayın.
+    - Sizin alanınız yalnızca <main> etiketinin içi ve bolum.css dosyası.
+  -->
+
+  <!-- ================= KURUMSAL ALAN: YAPISI DEĞİŞTİRİLEMEZ ================= -->
+  <a class="k-atla" href="#icerik">İçeriğe geç</a>
+
+  <div class="kurumsal-ust-serit">
+    <div class="k-kapsayici">
+      <p class="kurumsal-ust-serit__sol">İstinye Üniversitesi · Meslek Yüksekokulu</p>
+      <ul>
+        <li><a href="#">Öğrenci Bilgi Sistemi</a></li>
+        <li><a href="#">Kütüphane</a></li>
+        <li><a href="#" lang="en">EN</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <header class="kurumsal-header">
+    <div class="k-kapsayici">
+      <a class="kurumsal-logo" href="index.html">
+        <span class="kurumsal-logo__isaret" aria-hidden="true">MYO</span>
+        <span class="kurumsal-logo__yazi">
+          <small>İstinye Üniversitesi</small>
+          <strong>Meslek Yüksekokulu</strong>
+        </span>
+      </a>
+      <nav class="kurumsal-nav" aria-label="Ana menü">
+        <ul>
+          <li><a href="#">Hakkımızda</a></li>
+          <li><a href="#" aria-current="page">Programlar</a></li>
+          <li><a href="#">Akademik Takvim</a></li>
+          <li><a href="#">Öğrenci</a></li>
+          <li><a href="#">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="kurumsal-program-bandi" aria-labelledby="program-adi">
+    <div class="k-kapsayici">
+      <nav class="kurumsal-kirinti" aria-label="Konum">
+        <ol>
+          <li><a href="#">MYO</a></li>
+          <li><a href="#">Programlar</a></li>
+          <li><a href="index.html">[PROGRAM ADI]</a></li>
+          <li aria-current="page">Bilgi Talep Formu</li>
+        </ol>
+      </nav>
+      <p class="kurumsal-program-bandi__ust">Ön Lisans Programı</p>
+      <h1 id="program-adi">[PROGRAM ADI]</h1>
+      <nav class="kurumsal-program-nav" aria-label="Program sayfaları">
+        <ul>
+          <li><a href="index.html">Program Hakkında</a></li>
+          <li><a href="akademik-kadro.html">Akademik Kadro</a></li>
+          <li><a href="ders-plani.html">Ders Planı</a></li>
+          <li><a href="ders-programi.html">Haftalık Ders Programı</a></li>
+          <li><a href="etkinlikler.html">Etkinlik ve Duyurular</a></li>
+          <li><a href="bilgi-talep.html" aria-current="page">Bilgi Talep Formu</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+  <!-- ======================= KURUMSAL ALAN SONU ======================= -->
+
+
+  <main id="icerik">
+    <!--
+      E6 · BILGI TALEP FORMU
+      Aday öğrencinin programla ilgili bilgi istediği form. JavaScript kullanılmaz; tüm durumlar CSS ve HTML öznitelikleriyle sağlanır.
+
+      ZORUNLU ÖĞELER (her biri 1 puan; ayrıntı: belgeler/ekran-kartlari.html)
+      [ ] 1. En az 8 alan: ad soyad, e-posta, telefon, ilgilenilen program (select), mezun olunan lise türü (radio), bizi nereden duydunuz (checkbox grubu), mesaj (textarea), KVKK onayı (checkbox). Radio ve checkbox grupları <fieldset> + <legend> içinde.
+      [ ] 2. Her alanın görünür bir <label>’ı var; zorunlu alanlar işaretli ve işaretin anlamı formun başında açıklanmış.
+      [ ] 3. Odak (:focus-visible) ve geçersiz (:user-invalid veya :invalid) durumları için tasarlanmış stiller; hata durumu yalnızca renkle değil ikon veya metinle de belirtilmeli.
+      [ ] 4. Masaüstünde form alanları iki sütun (kısa alanlar yan yana, mesaj tam genişlik), mobilde tek sütun. Gönder butonu .k-buton ile.
+      [ ] 5. Formun yanında (masaüstü) / altında (mobil) bir bilgi paneli: program iletişim bilgileri, başvuru takvimi ve sık sorulan 3 soru (details/summary).
+
+      - Kendi sınıflarınız "p-" önekiyle başlamalı.
+      - Kurumsal sınıfları (.k-kapsayici, .k-bolum, .k-bolum-basligi, .k-kart, .k-buton,
+        .k-etiket, .k-bilgi-kutusu) doğrudan kullanabilirsiniz.
+      - <main> içinde başlıklar h2 ile başlar.
+    -->
+
+  </main>
+
+
+  <!-- ================= KURUMSAL ALAN: YAPISI DEĞİŞTİRİLEMEZ ================= -->
+  <footer class="kurumsal-footer">
+    <div class="k-kapsayici kurumsal-footer__ust">
+      <div>
+        <h2>Meslek Yüksekokulu</h2>
+        <address>
+          Vadi Kampüsü, Ayazağa Mah.<br>
+          Sarıyer / İstanbul
+        </address>
+      </div>
+      <div>
+        <h2>Hızlı Bağlantılar</h2>
+        <ul>
+          <li><a href="#">Akademik Takvim</a></li>
+          <li><a href="ders-programi.html">Ders Programları</a></li>
+          <li><a href="#">Staj Yönergesi</a></li>
+          <li><a href="#">Sıkça Sorulan Sorular</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Aday Öğrenci</h2>
+        <ul>
+          <li><a href="#">Programlar</a></li>
+          <li><a href="#">Burslar</a></li>
+          <li><a href="#">Kampüs Yaşamı</a></li>
+          <li><a href="bilgi-talep.html">Bilgi Talep Formu</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>İletişim</h2>
+        <ul>
+          <li><a href="#">myo@ornek.edu.tr</a></li>
+          <li><a href="#">0 (212) 000 00 00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="kurumsal-footer__alt">
+      <div class="k-kapsayici">
+        <p>© 2027 Meslek Yüksekokulu</p>
+        <p>Bu sayfa Web Tasarım dersi final projesi kapsamında hazırlanmıştır; resmi kurum sayfası değildir.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- ======================= KURUMSAL ALAN SONU ======================= -->
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* =====================================================================
+   PROGRAM STİL DOSYASI
+   Program  : [PROGRAM ADI]
+   Ekran    : [EKRAN ADI]
+   Öğrenci  : [AD SOYAD — ÖĞRENCİ NO]
+   ---------------------------------------------------------------------
+   KURALLAR (ayrıntı: belgeler/kilavuz.html)
+   - Renk, font, boşluk, köşe ve gölge için yalnızca kurumsal değişkenleri
+     kullanın: var(--renk-...), var(--font-...), var(--bosluk-...) ...
+   - Renk kodu (#fff, rgb(), hsl(), red ...) YAZMAYIN. Tek istisna:
+     aşağıdaki program vurgu değişkenleri.
+   - !important kullanmayın.
+   - Kendi sınıflarınız "p-" önekiyle başlasın.
+   ===================================================================== */
+
+/* 1. PROGRAM KİMLİĞİ ------------------------------------------------- */
+:root {
+  /* Programınızın vurgu rengi. Beyaz zemin üzerinde en az 3:1 kontrast. */
+  --bolum-vurgu: #f2b705;
+  /* Vurgu renginin çok açık tonu (etiket ve arka planlar için) */
+  --bolum-vurgu-acik: #fdf3d3;
+  /* Vurgu zemininin üstündeki metin rengi: var(--renk-metin) ya da var(--renk-ters-metin) */
+  --bolum-vurgu-metin: var(--renk-metin);
+}
+
+/* 2. SAYFA DÜZENİ ---------------------------------------------------- */
+
+
+/* 3. BİLEŞENLER ------------------------------------------------------ */
+
+
+/* 4. RESPONSIVE ------------------------------------------------------ */
+/* Tablet */
+@media (max-width: 900px) {
+
+}
+
+/* Mobil */
+@media (max-width: 600px) {
+
+}

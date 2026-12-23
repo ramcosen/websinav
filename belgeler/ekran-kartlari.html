@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ekran Kartları — MYO Program Portalı</title>
+  <link rel="stylesheet" href="../proje/kurumsal.css">
+  <link rel="stylesheet" href="belge.css">
+  <script src="ekranlar.js"></script>
+</head>
+<body>
+  <a class="k-atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="b-ust">
+    <div class="k-kapsayici">
+      <p class="b-ust__ust">Web Tasarım · Final Projesi</p>
+      <h1>Ekran Kartları</h1>
+      <p>6 ekran × 5 zorunlu öğe · her öğe 1 puan, toplam 30 puan</p>
+    </div>
+  </header>
+  <nav class="b-menu" aria-label="Belgeler">
+    <div class="k-kapsayici">
+      <ul>
+        <li><a href="yonerge.html">Sınav Yönergesi</a></li>
+        <li><a href="kilavuz.html">Kurumsal Kimlik Kılavuzu</a></li>
+        <li><a href="ekran-kartlari.html" aria-current="page">Ekran Kartları</a></li>
+        <li><a href="rubrik.html">Değerlendirme Rubriği</a></li>
+        <li><a href="../ornek-gosterici/index.html">Örnek Program</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="icerik" class="k-kapsayici b-icerik">
+    <section class="b-metin">
+      <h2>Nasıl okunur?</h2>
+      <p>
+        Programınızın sitesi 6 ekrandan oluşur. Her ekranın kartındaki <strong>5 zorunlu öğe</strong> o sayfada
+        bulunmalıdır. Bunlar en az beklentidir: başka bölümler ve ayrıntılar ekleyebilirsiniz. Ekranların tasarımı,
+        düzeni ve programınıza nasıl uyarlanacağı size kalmıştır. Aynı maddeler şablon dosyalarının içinde de
+        yorum olarak yazılıdır.
+      </p>
+      <p>
+        İçerik için programınızın resmi sayfasından yararlanabilirsiniz. Ad, ders kodu, rakam gibi bilgiler
+        kurgusal olabilir ama gerçekçi olmalıdır.
+      </p>
+    </section>
+
+    <div id="kartlar"></div>
+  </main>
+
+  <script>
+    // Metindeki <etiket> ifadelerini kod olarak göster
+    const bicimle = s => s
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/&lt;[^&]*?&gt;/g, m => `<code>${m}</code>`);
+    const kap = document.getElementById("kartlar");
+    for (const e of window.MYO_EKRANLAR) {
+      const kart = document.createElement("section");
+      kart.className = "b-ekran-kart";
+      kart.innerHTML = `
+        <div class="b-ekran-kart__ust">
+          <span class="b-ekran-kart__kod">${e.kod}</span>
+          <h2>${e.ad}</h2>
+          <code>${e.dosya}</code>
+        </div>
+        <p class="b-ekran-kart__olcer">Ölçülen beceriler: ${e.olcer}</p>
+        <p>${e.ozet}</p>
+        <h3>Zorunlu öğeler</h3>
+        <ol>${e.zorunlu.map(z => `<li>${bicimle(z)}</li>`).join("")}</ol>`;
+      kap.appendChild(kart);
+    }
+  </script>
+</body>
+</html>

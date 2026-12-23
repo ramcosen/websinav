@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Örnek Program — Bilişim Güvenliği Teknolojisi</title>
+  <link rel="stylesheet" href="../proje/kurumsal.css">
+  <link rel="stylesheet" href="../belgeler/belge.css">
+  <style>
+    .g-kontroller {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--renk-zemin);
+      border-bottom: 1px solid var(--renk-cizgi);
+      padding: var(--bosluk-s) 0;
+      margin-bottom: var(--bosluk-l);
+    }
+    .g-satir { display: flex; flex-wrap: wrap; gap: var(--bosluk-s) var(--bosluk-l); align-items: center; }
+    .g-grup { display: flex; flex-wrap: wrap; gap: var(--bosluk-2xs); align-items: center; }
+    .g-grup__ad { font-size: var(--yazi-s); font-weight: 700; color: var(--renk-metin-soluk); margin-right: var(--bosluk-2xs); }
+    .g-grup + .g-grup { margin-top: 0; }
+
+    .g-duzen { display: grid; grid-template-columns: 300px 1fr; gap: var(--bosluk-xl); align-items: start; }
+    .g-duzen > * { min-width: 0; }
+    .g-bilgi { position: sticky; top: 140px; }
+    .g-bilgi h2 { margin-top: 0; }
+    .g-bilgi ul { padding-left: var(--bosluk-l); }
+    .g-bilgi li + li { margin-top: var(--bosluk-xs); }
+    .g-bilgi .k-etiket { margin-bottom: var(--bosluk-xs); }
+
+    .g-sahne {
+      background: var(--renk-yuzey);
+      border: 1px solid var(--renk-cizgi);
+      border-radius: var(--kose-m);
+      padding: var(--bosluk-l);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .g-cihaz {
+      width: 100%;
+      background: var(--renk-zemin);
+      border: 1px solid var(--renk-cizgi);
+      border-radius: var(--kose-m);
+      box-shadow: var(--golge-2);
+      overflow: hidden;
+    }
+    .g-cihaz__ust {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--bosluk-s);
+      padding: var(--bosluk-2xs) var(--bosluk-s);
+      font-size: var(--yazi-xs);
+      color: var(--renk-metin-soluk);
+      background: var(--renk-yuzey);
+      border-bottom: 1px solid var(--renk-cizgi);
+    }
+    .g-cihaz img { display: block; width: 100%; height: auto; }
+    .g-alt { margin-top: var(--bosluk-s); font-size: var(--yazi-s); color: var(--renk-metin-soluk); text-align: center; }
+
+    @media (max-width: 900px) {
+      .g-duzen { grid-template-columns: 1fr; }
+      .g-bilgi { position: static; }
+      .g-kontroller { position: static; }
+      .g-sahne { padding: var(--bosluk-s); }
+    }
+  </style>
+</head>
+<body>
+  <a class="k-atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="b-ust">
+    <div class="k-kapsayici">
+      <p class="b-ust__ust">Web Tasarım · Final Projesi · Örnek</p>
+      <h1>Bilişim Güvenliği Teknolojisi</h1>
+      <p>Bitmiş bir program sitesinin 6 ekranı, 3 farklı genişlikte</p>
+    </div>
+  </header>
+  <nav class="b-menu" aria-label="Belgeler">
+    <div class="k-kapsayici">
+      <ul>
+        <li><a href="../belgeler/yonerge.html">Sınav Yönergesi</a></li>
+        <li><a href="../belgeler/kilavuz.html">Kurumsal Kimlik Kılavuzu</a></li>
+        <li><a href="../belgeler/ekran-kartlari.html">Ekran Kartları</a></li>
+        <li><a href="../belgeler/rubrik.html">Değerlendirme Rubriği</a></li>
+        <li><a href="index.html" aria-current="page">Örnek Program</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="icerik" class="k-kapsayici b-icerik">
+    <p class="k-bilgi-kutusu">
+      Bunlar örnek sitenin <strong>ekran görüntüleridir</strong>. Amaç beklenen kaliteyi ve kuralların nasıl
+      uygulandığını göstermek; kaynak kodu paylaşılmaz. Bu program kurada yer almaz. Sizin siteniz
+      programınıza özgü kendi kimliğini taşımalıdır.
+    </p>
+
+    <div class="g-kontroller">
+      <div class="k-kapsayici g-satir">
+        <div class="g-grup" role="group" aria-label="Ekran">
+          <span class="g-grup__ad" aria-hidden="true">Ekran</span>
+          <span id="ekranlar" class="g-grup"></span>
+        </div>
+        <div class="g-grup" role="group" aria-label="Genişlik">
+          <span class="g-grup__ad" aria-hidden="true">Genişlik</span>
+          <span id="genislikler" class="g-grup"></span>
+        </div>
+        <div class="g-grup" role="group" aria-label="Form durumu" id="durum-grubu" hidden>
+          <span class="g-grup__ad" aria-hidden="true">Durum</span>
+          <span id="durumlar" class="g-grup"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-duzen">
+      <aside class="g-bilgi" aria-live="polite">
+        <span class="k-etiket" id="bilgi-kod"></span>
+        <h2 id="bilgi-ad"></h2>
+        <h3>Bu ekranda dikkat edin</h3>
+        <ul id="bilgi-notlar"></ul>
+        <p><a href="../belgeler/ekran-kartlari.html">Bu ekranın zorunlu öğeleri →</a></p>
+      </aside>
+
+      <div>
+        <div class="g-sahne">
+          <div class="g-cihaz" id="cihaz">
+            <div class="g-cihaz__ust"><span id="cihaz-dosya"></span><span id="cihaz-genislik"></span></div>
+            <img id="goruntu" src="goruntu/e1-1280.jpg" alt="">
+          </div>
+        </div>
+        <p class="g-alt"><a id="tam-boy" href="goruntu/e1-1280.jpg">Görüntüyü gerçek boyutta aç</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const EKRANLAR = [
+      { kod: "e1", ad: "Program Hakkında", dosya: "index.html", notlar: [
+        "Program kimliği bu sayfada kurulur: her bölüm başlığının üstündeki <strong>&gt;_ komut</strong> etiketi 6 sayfada tekrar eder.",
+        "Vurgu rengi (yeşil) metinde değil; çizgi, rozet ve buton zemininde kullanılır. Beyaz zeminde metin için kontrastı yetersizdir.",
+        "Arka planı farklı bölümler art arda gelmez; beyaz ve yüzey zemini sırayla değişir.",
+        "375 px’de hero metni görselin üstüne geçer, butonlar tam genişliğe yayılır."
+      ]},
+      { kod: "e2", ad: "Akademik Kadro", dosya: "akademik-kadro.html", notlar: [
+        "Program başkanı ayrı ve büyük bir kartla öne çıkarılır.",
+        "Fotoğrafların en-boy oranları farklıdır, ama kartlarda hepsi aynı oranda kırpılır; ızgara düzgün kalır.",
+        "Izgara 1280’de 4, 768’de 2, 375’te 1 sütundur.",
+        "Kişi grupları ayrı başlıklarla ve kişi sayısıyla verilir."
+      ]},
+      { kod: "e3", ad: "Ders Planı", dosya: "ders-plani.html", notlar: [
+        "4 yarıyıl açılır-kapanır bölümlerdir; ilki açık gelir.",
+        "Zorunlu ve seçmeli dersler yalnızca renkle değil, “Z · Zorunlu / S · Seçmeli” yazısıyla da ayrılır (renk körleri için).",
+        "Her yarıyılın AKTS toplamı tablonun son satırında yazar; toplamlar gerçekçidir (4 × 30 = 120 AKTS).",
+        "Tablolar mobilde sayfayı taşırmaz; kendi kutularının içinde kayar."
+      ]},
+      { kod: "e4", ad: "Haftalık Ders Programı", dosya: "ders-programi.html", notlar: [
+        "En zor ekran budur. Tablo mobilde küçültülmez, kaydırılabilir bir kutuya konur.",
+        "Kaydırırken saat sütunu ve gün başlıkları sabit kalır; sağ kenardaki gölge ve “kaydırın” ipucu devamı olduğunu söyler.",
+        "İki saatlik dersler hücre birleştirilerek gösterilir; öğle arası çizgili zeminle ayrılır.",
+        "Ders türleri lejantta açıklanır ve harf rozetiyle tekrar edilir.",
+        "375 px görüntüsünde tablonun yalnızca görünen kısmı vardır; gerisi yana kaydırılarak görülür."
+      ]},
+      { kod: "e5", ad: "Etkinlik ve Duyurular", dosya: "etkinlikler.html", notlar: [
+        "Öne çıkan etkinlik büyük bir kartla en üstte durur.",
+        "Filtrelerde seçili olan dolu buton ve ✓ işaretiyle, diğerleri çizgili butonla gösterilir. Kurumsal butonun rengi değiştirilmemiştir.",
+        "Geçmiş etkinlikler ayrı bir başlık altında, soluk zeminle gösterilir.",
+        "Duyurular masaüstünde sağda sabit bir sütundur; mobilde etkinliklerin altına iner."
+      ]},
+      { kod: "e6", ad: "Bilgi Talep Formu", dosya: "bilgi-talep.html", durumlu: true, notlar: [
+        "“Durum” düğmesiyle hatalı gönderim görüntüsüne geçin: hata mesajları ancak alana dokunulduktan sonra çıkar.",
+        "Hatalar yalnızca kırmızı renkle değil, ⚠ işareti ve açıklayıcı metinle de belirtilir.",
+        "Radyo ve onay kutuları gruplanmış ve başlıklandırılmıştır.",
+        "Her alanın görünür bir etiketi var; yer tutucu metin etiketin yerine kullanılmamış.",
+        "Form 1280’de 2 sütun, mobilde tek sütundur."
+      ]}
+    ];
+    const GENISLIKLER = [375, 768, 1280];
+    const DURUMLAR = [["bos", "Boş form"], ["hata", "Hatalı gönderim"]];
+    const durum = { ekran: "e1", genislik: 1280, form: "bos" };
+
+    function butonlar(kap, liste, anahtar) {
+      kap.innerHTML = liste.map(([deger, ad]) =>
+        `<button type="button" class="k-buton k-buton--kucuk" data-${anahtar}="${deger}">${ad}</button>`).join("");
+      kap.addEventListener("click", e => {
+        const b = e.target.closest("button"); if (!b) return;
+        const v = b.dataset[anahtar];
+        durum[anahtar] = anahtar === "genislik" ? +v : v;
+        ciz(true);
+      });
+    }
+    butonlar(document.getElementById("ekranlar"), EKRANLAR.map(e => [e.kod, `${e.kod.toUpperCase()} ${e.ad}`]), "ekran");
+    butonlar(document.getElementById("genislikler"), GENISLIKLER.map(g => [g, `${g} px`]), "genislik");
+    butonlar(document.getElementById("durumlar"), DURUMLAR, "form");
+
+    function ciz(hashYaz) {
+      const e = EKRANLAR.find(x => x.kod === durum.ekran);
+      const hata = e.durumlu && durum.form === "hata";
+      const dosya = `goruntu/${e.kod}${hata ? "-hata" : ""}-${durum.genislik}.jpg`;
+
+      for (const [kap, anahtar] of [["ekranlar", "ekran"], ["genislikler", "genislik"], ["durumlar", "form"]]) {
+        document.querySelectorAll(`#${kap} button`).forEach(b => {
+          const secili = String(durum[anahtar]) === b.dataset[anahtar];
+          b.setAttribute("aria-pressed", secili);
+          b.classList.toggle("k-buton--cizgi", !secili);
+        });
+      }
+      document.getElementById("durum-grubu").hidden = !e.durumlu;
+
+      const img = document.getElementById("goruntu");
+      img.src = dosya;
+      img.alt = `${e.ad} sayfasının ${durum.genislik} piksel genişlikteki ekran görüntüsü${hata ? ", hatalı gönderimden sonra" : ""}`;
+      document.getElementById("cihaz").style.maxWidth = durum.genislik + "px";
+      document.getElementById("cihaz-dosya").textContent = e.dosya;
+      document.getElementById("cihaz-genislik").textContent = `${durum.genislik} px`;
+      document.getElementById("tam-boy").href = dosya;
+
+      document.getElementById("bilgi-kod").textContent = e.kod.toUpperCase();
+      document.getElementById("bilgi-ad").textContent = e.ad;
+      document.getElementById("bilgi-notlar").innerHTML = e.notlar.map(n => `<li>${n}</li>`).join("");
+
+      if (hashYaz) history.replaceState(null, "", `#${e.kod}-${durum.genislik}${hata ? "-hata" : ""}`);
+    }
+
+    const m = location.hash.match(/^#(e[1-6])-(375|768|1280)(-hata)?$/);
+    if (m) { durum.ekran = m[1]; durum.genislik = +m[2]; if (m[3]) durum.form = "hata"; }
+    ciz(false);
+  </script>
+</body>
+</html>

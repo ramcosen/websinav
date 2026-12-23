@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Değerlendirme Rubriği — MYO Program Portalı</title>
+  <link rel="stylesheet" href="../proje/kurumsal.css">
+  <link rel="stylesheet" href="belge.css">
+  <script src="ekranlar.js"></script>
+  <script src="rubrik.js"></script>
+</head>
+<body>
+  <a class="k-atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="b-ust">
+    <div class="k-kapsayici">
+      <p class="b-ust__ust">Web Tasarım · Final Projesi</p>
+      <h1>Değerlendirme Rubriği</h1>
+      <p>Toplam 100 puan</p>
+    </div>
+  </header>
+  <nav class="b-menu" aria-label="Belgeler">
+    <div class="k-kapsayici">
+      <ul>
+        <li><a href="yonerge.html">Sınav Yönergesi</a></li>
+        <li><a href="kilavuz.html">Kurumsal Kimlik Kılavuzu</a></li>
+        <li><a href="ekran-kartlari.html">Ekran Kartları</a></li>
+        <li><a href="rubrik.html" aria-current="page">Değerlendirme Rubriği</a></li>
+        <li><a href="../ornek-gosterici/index.html">Örnek Program</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="icerik" class="k-kapsayici b-icerik">
+    <section>
+      <h2>Özet</h2>
+      <div class="b-tablo-kap">
+        <table class="b-tablo" id="ozet">
+          <thead><tr><th scope="col">#</th><th scope="col">Kriter</th><th scope="col" class="b-puan">Puan</th><th scope="col">Nasıl ölçülür?</th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><th scope="row" colspan="2">Toplam</th><td class="b-puan">100</td><td></td></tr></tfoot>
+        </table>
+      </div>
+      <p class="b-metin" style="margin-top: var(--bosluk-m);">
+        Puanın yaklaşık üçte ikisi evet/hayır sorularıyla ölçülür. Öznel değerlendirme yalnızca K3’te ve
+        K2’nin son maddesindedir; orada da ölçüt “beğendim mi?” değil, aşağıdaki seviye tanımlarıdır.
+      </p>
+    </section>
+
+    <section>
+      <h2>Ayrıntılı kriterler</h2>
+      <div id="ayrinti"></div>
+    </section>
+
+    <section>
+      <h2>Genel kesintiler</h2>
+      <div class="b-tablo-kap">
+        <table class="b-tablo" id="kesinti">
+          <thead><tr><th scope="col">Durum</th><th scope="col" class="b-puan">Kesinti</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const bicimle = s => s
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/&lt;[^&]*?&gt;/g, m => `<code>${m}</code>`);
+    const olcum = { ekran: "Ekran kartları (6 × 5 × 1 puan)", liste: "Kontrol listesi", seviye: "Seviye tanımları" };
+
+    const ozet = document.querySelector("#ozet tbody");
+    const ayrinti = document.getElementById("ayrinti");
+
+    for (const k of window.MYO_RUBRIK) {
+      ozet.insertAdjacentHTML("beforeend",
+        `<tr><th scope="row">${k.kod}</th><td>${k.ad}</td><td class="b-puan">${k.puan}</td><td>${olcum[k.tur]}</td></tr>`);
+
+      let govde = "";
+      if (k.tur === "ekran") {
+        govde = `<p>Ekran türüne göre maddeler: <a href="ekran-kartlari.html">Ekran Kartları</a>.</p>`;
+      } else if (k.tur === "liste") {
+        govde = `<table class="b-tablo"><thead><tr><th scope="col">Madde</th><th scope="col" class="b-puan">Puan</th></tr></thead><tbody>${
+          k.maddeler.map(m => `<tr><td>${bicimle(m.metin)}</td><td class="b-puan">${m.puan}</td></tr>`).join("")
+        }</tbody></table>`;
+      } else {
+        govde = `<table class="b-tablo"><thead><tr><th scope="col">Seviye</th><th scope="col" class="b-puan">Puan</th><th scope="col">Tanım</th></tr></thead><tbody>${
+          k.seviyeler.map(s => `<tr><th scope="row">${s.ad}</th><td class="b-puan">${s.min}–${s.max}</td><td>${s.tanim}</td></tr>`).join("")
+        }</tbody></table>`;
+      }
+
+      ayrinti.insertAdjacentHTML("beforeend", `
+        <section class="b-ekran-kart">
+          <div class="b-ekran-kart__ust">
+            <span class="b-ekran-kart__kod">${k.kod}</span>
+            <h3>${k.ad}</h3>
+            <span class="k-etiket">${k.puan} puan</span>
+          </div>
+          ${k.aciklama ? `<p>${bicimle(k.aciklama)}</p>` : ""}
+          <div class="b-tablo-kap">${govde}</div>
+        </section>`);
+    }
+
+    const kesinti = document.querySelector("#kesinti tbody");
+    for (const k of window.MYO_KESINTILER) {
+      kesinti.insertAdjacentHTML("beforeend", `<tr><td>${k.metin}</td><td class="b-puan">${k.puan}</td></tr>`);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sınav Yönergesi — MYO Program Portalı</title>
+  <link rel="stylesheet" href="../proje/kurumsal.css">
+  <link rel="stylesheet" href="belge.css">
+</head>
+<body>
+  <a class="k-atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="b-ust">
+    <div class="k-kapsayici">
+      <p class="b-ust__ust">Web Tasarım · Final Projesi · 90 dakika</p>
+      <h1>MYO Program Portalı</h1>
+      <p>Sınav yönergesi</p>
+    </div>
+  </header>
+  <nav class="b-menu" aria-label="Belgeler">
+    <div class="k-kapsayici">
+      <ul>
+        <li><a href="yonerge.html" aria-current="page">Sınav Yönergesi</a></li>
+        <li><a href="kilavuz.html">Kurumsal Kimlik Kılavuzu</a></li>
+        <li><a href="ekran-kartlari.html">Ekran Kartları</a></li>
+        <li><a href="rubrik.html">Değerlendirme Rubriği</a></li>
+        <li><a href="../ornek-gosterici/index.html">Örnek Program</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="icerik" class="k-kapsayici b-icerik">
+
+    <section class="b-metin">
+      <h2>Senaryo</h2>
+      <p>
+        Meslek Yüksekokulu, ön lisans programlarının web sitelerini yeniliyor. Yüksekokul bir
+        <strong>kurumsal kimlik</strong> hazırladı ve her programın sitesini farklı bir ön yüz geliştiricisine verdi.
+        O geliştiricilerden biri sizsiniz.
+      </p>
+      <p>
+        Size kura ile <strong>bir program</strong> düşecek. Göreviniz, o programın <strong>6 ekrandan oluşan sitesinin
+        tamamını</strong> kurumsal kimliğe uyarak ama programa özgü bir karakter kazandırarak HTML ve CSS ile hazırlamak.
+      </p>
+      <p>
+        Bütün programların siteleri sonunda tek bir portalda yan yana yayımlanacak. Hedef, farklı ellerden çıkan
+        sitelerin <strong>tek elden çıkmış gibi</strong> görünmesi.
+      </p>
+    </section>
+
+    <section>
+      <h2>Hazırlayacağınız 6 ekran</h2>
+      <div class="b-tablo-kap">
+        <table class="b-tablo">
+          <thead><tr><th scope="col">Kod</th><th scope="col">Ekran</th><th scope="col">Dosya</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">E1</th><td>Program Hakkında</td><td><code>index.html</code></td></tr>
+            <tr><th scope="row">E2</th><td>Akademik Kadro</td><td><code>akademik-kadro.html</code></td></tr>
+            <tr><th scope="row">E3</th><td>Ders Planı</td><td><code>ders-plani.html</code></td></tr>
+            <tr><th scope="row">E4</th><td>Haftalık Ders Programı</td><td><code>ders-programi.html</code></td></tr>
+            <tr><th scope="row">E5</th><td>Etkinlik ve Duyurular</td><td><code>etkinlikler.html</code></td></tr>
+            <tr><th scope="row">E6</th><td>Bilgi Talep Formu</td><td><code>bilgi-talep.html</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="b-metin" style="margin-top: var(--bosluk-m);">
+        6 dosya <code>proje/</code> klasöründe hazır. Header, program menüsü ve footer yerinde; sayfalar birbirine bağlı.
+        Her dosyanın <code>&lt;main&gt;</code> alanında o ekranın zorunlu öğeleri yorum olarak yazılı.
+        Bütün sayfalar tek bir <code>bolum.css</code> dosyasını paylaşır.
+      </p>
+    </section>
+
+    <section>
+      <h2>Size verilenler</h2>
+      <div class="b-tablo-kap">
+        <table class="b-tablo">
+          <thead><tr><th scope="col">Dosya</th><th scope="col">Ne işe yarar?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>proje/</code></th><td>Başlangıç klasörünüz: 6 HTML şablonu, <code>kurumsal.css</code>, boş <code>bolum.css</code>, <code>NOT.md</code>, <code>gorseller/</code></td></tr>
+            <tr><th scope="row"><a href="kilavuz.html">Kurumsal Kimlik Kılavuzu</a></th><td>Değişkenler, bileşenler ve uyulması gereken kurallar</td></tr>
+            <tr><th scope="row"><a href="ekran-kartlari.html">Ekran Kartları</a></th><td>6 ekranın her biri için 5 zorunlu öğe</td></tr>
+            <tr><th scope="row"><a href="rubrik.html">Değerlendirme Rubriği</a></th><td>Nasıl puanlanacağınız</td></tr>
+            <tr><th scope="row"><a href="../ornek-gosterici/index.html">Örnek Program</a></th><td>Bilişim Güvenliği Teknolojisi programının bitmiş 6 ekranının 375, 768 ve 1280 px ekran görüntüleri. Beklenen kaliteyi ve kuralların nasıl uygulandığını gösterir. Bu program kurada yer almaz.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Süre planı (90 dakika)</h2>
+      <div class="b-tablo-kap">
+        <table class="b-tablo">
+          <thead><tr><th scope="col">Dakika</th><th scope="col">Aşama</th><th scope="col">Ne olur?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0 – 5</th><td>Kura</td><td>Programınızı öğrenirsiniz. Şablondaki <code>[PROGRAM ADI]</code> yer tutucularını 6 dosyada birden değiştirin (editörde “Klasörde bul ve değiştir”) ve <code>bolum.css</code> içinde vurgu renginizi seçin.</td></tr>
+            <tr><th scope="row">5 – 60</th><td>Geliştirme</td><td>6 ekranı hazırlarsınız. Ekran başına ortalama 9 dakika düşer; ortak bileşenleri (kart, bölüm başlığı, etiket) bir kez yazıp her sayfada kullanın.</td></tr>
+            <tr><th scope="row">≈ 60</th><td>Kurumsal revizyon</td><td>Yüksekokul kurumsal kimliği günceller. Yeni <code>kurumsal.css</code> dosyasını ve revizyon duyurusunu alırsınız. Dosyayı değiştirip duyurudaki kuralları <strong>6 sayfanın hepsine</strong> uygularsınız.</td></tr>
+            <tr><th scope="row">60 – 80</th><td>Revizyon ve tamamlama</td><td>Revizyonu uygulayın, eksik zorunlu öğeleri tamamlayın, 3 genişlikte kontrol edin.</td></tr>
+            <tr><th scope="row">80 – 90</th><td>Not ve teslim</td><td><code>NOT.md</code> dosyasını doldurup klasörünüzü teslim edin.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="b-metin">
+      <h2>Teslim biçimi</h2>
+      <p>Klasörün adı öğrenci numaranız olmalı ve ZIP olarak teslim edilmelidir:</p>
+<pre><code>2024123456.zip
+└── 2024123456/
+    ├── index.html
+    ├── akademik-kadro.html
+    ├── ders-plani.html
+    ├── ders-programi.html
+    ├── etkinlikler.html
+    ├── bilgi-talep.html
+    ├── kurumsal.css      (revizyondan sonraki sürüm)
+    ├── bolum.css
+    ├── NOT.md
+    └── gorseller/</code></pre>
+      <p style="margin-top: var(--bosluk-m);">Sayfalar, <code>index.html</code> doğrudan tarayıcıda açıldığında çalışmalıdır (sunucu gerektirmemeli). Ekran görüntüsü istenmez; değerlendirmede sayfalar 375, 768 ve 1280 px’de otomatik olarak açılır.</p>
+    </section>
+
+    <section class="b-metin">
+      <h2>Yapay zeka kullanımı</h2>
+      <p>
+        Yapay zeka araçlarını <strong>serbestçe</strong> kullanabilirsiniz. 90 dakikada 6 ekran ancak böyle yetişir.
+        Ama yapay zeka sizin yerinize sayfaya bakmaz. Kurallara uyulup uyulmadığını, sayfaların 375 px’de taşıp
+        taşmadığını, kontrastın yeterli olup olmadığını ve revizyondan sonra neyin bozulduğunu sizin kontrol etmeniz
+        gerekir. Puanın büyük kısmı bu kontrollerden gelir.
+      </p>
+      <p>
+        <strong>İpucu:</strong> Yapay zekaya kılavuzu, <code>kurumsal.css</code> dosyasını ve ilgili ekran kartını birlikte verin.
+        Kuralları bilmeyen bir yapay zeka renk kodları ve sabit değerlerle dolu bir CSS yazar ve bu puan kaybettirir.
+      </p>
+    </section>
+
+    <section class="b-metin">
+      <h2>Kısa kontrol listesi</h2>
+      <ul style="list-style: none; padding: 0;">
+        <li><span class="b-kutucuk" aria-hidden="true"></span> 6 dosyada <code>[PROGRAM ADI]</code> kalmadı.</li>
+        <li><span class="b-kutucuk" aria-hidden="true"></span> <code>bolum.css</code> başında üç vurgu değişkeni tanımlı; dosyada başka renk kodu yok.</li>
+        <li><span class="b-kutucuk" aria-hidden="true"></span> Her ekranın 5 zorunlu öğesi var (toplam 30).</li>
+        <li><span class="b-kutucuk" aria-hidden="true"></span> 6 sayfanın hiçbirinde 375, 768 ve 1280 px’de yatay kaydırma çubuğu çıkmıyor.</li>
+        <li><span class="b-kutucuk" aria-hidden="true"></span> Sayfaları yalnızca klavye (Tab) ile gezebiliyorum ve odak her zaman görünüyor.</li>
+        <li><span class="b-kutucuk" aria-hidden="true"></span> Bütün görsellerin anlamlı <code>alt</code> metni var.</li>
+        <li><span class="b-kutucuk" aria-hidden="true"></span> Kurumsal revizyon 6 sayfaya da uygulandı, <code>NOT.md</code> dolduruldu.</li>
+      </ul>
+    </section>
+
+  </main>
+</body>
+</html>

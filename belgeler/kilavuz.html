@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kurumsal Kimlik Kılavuzu — MYO Program Portalı</title>
+  <link rel="stylesheet" href="../proje/kurumsal.css">
+  <link rel="stylesheet" href="belge.css">
+</head>
+<body>
+  <a class="k-atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="b-ust">
+    <div class="k-kapsayici">
+      <p class="b-ust__ust">Web Tasarım · Final Projesi</p>
+      <h1>Kurumsal Kimlik Kılavuzu</h1>
+      <p>MYO Program Portalı · kurumsal.css sürüm 1.0</p>
+    </div>
+  </header>
+  <nav class="b-menu" aria-label="Belgeler">
+    <div class="k-kapsayici">
+      <ul>
+        <li><a href="yonerge.html">Sınav Yönergesi</a></li>
+        <li><a href="kilavuz.html" aria-current="page">Kurumsal Kimlik Kılavuzu</a></li>
+        <li><a href="ekran-kartlari.html">Ekran Kartları</a></li>
+        <li><a href="rubrik.html">Değerlendirme Rubriği</a></li>
+        <li><a href="../ornek-gosterici/index.html">Örnek Program</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="icerik" class="k-kapsayici b-icerik">
+
+    <section class="b-metin">
+      <h2>Bu kılavuz neden var?</h2>
+      <p>
+        Meslek Yüksekokulunun programlarının sitelerini farklı kişiler hazırlıyor, ama ziyaretçi
+        hepsini <strong>tek bir sitenin parçası</strong> olarak görmeli. Bu yüzden renkler, yazı tipleri,
+        boşluklar, header, footer ve temel bileşenler <code>kurumsal.css</code> dosyasında ortak olarak tanımlandı.
+      </p>
+      <p>
+        Sizin işiniz bu çerçevenin <strong>içinde</strong> kalarak programınıza kendi kimliğini kazandırmak ve
+        programın 6 ekranını tasarlamak. Kurallara uyan bir sayfa, kurumsal kimlik güncellendiğinde
+        kendiliğinden yeni görünüme uyum sağlar. Uymayan sayfa ise “yamalı” görünür.
+      </p>
+    </section>
+
+    <section>
+      <h2>Proje yapısı</h2>
+      <div class="b-tablo-kap">
+        <table class="b-tablo">
+          <thead>
+            <tr><th scope="col">Dosya / Alan</th><th scope="col">Kim değiştirir?</th><th scope="col">Açıklama</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>kurumsal.css</code></th><td>Hiç kimse</td><td>Ortak değişkenler ve bileşenler. Dosyaya dokunmayın; kurumsal güncellemede dosyanın tamamı değiştirilir.</td></tr>
+            <tr><th scope="row">6 HTML dosyası — kurumsal alanlar</th><td>Hiç kimse<br>(yalnızca <code>[PROGRAM ADI]</code>)</td><td>Üst şerit, header, program bandı ve footer. Program menüsünün bağlantıları ve <code>aria-current</code> değerleri hazır. Yalnızca <code>[PROGRAM ADI]</code> yer tutucularını doldurun.</td></tr>
+            <tr><th scope="row">6 HTML dosyası — <code>&lt;main&gt;</code></th><td>Siz</td><td>Her ekranın içeriği. Zorunlu öğeler her dosyada yorum olarak yazılı.</td></tr>
+            <tr><th scope="row"><code>bolum.css</code></th><td>Siz</td><td>Programınıza ait bütün stiller. 6 sayfa bu tek dosyayı paylaşır.</td></tr>
+            <tr><th scope="row"><code>gorseller/</code></th><td>Siz</td><td>Kullandığınız görseller (her biri en fazla 500 KB).</td></tr>
+            <tr><th scope="row"><code>NOT.md</code></th><td>Siz</td><td>Yarım sayfalık tasarım notu.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Renkler</h2>
+      <h3>Kurumsal renkler</h3>
+      <div class="b-grid">
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-ana)"></div><div class="b-renk__bilgi">Ana renk<code>--renk-ana</code></div></div>
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-ana-koyu)"></div><div class="b-renk__bilgi">Ana renk koyu<code>--renk-ana-koyu</code></div></div>
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-ana-acik)"></div><div class="b-renk__bilgi">Ana renk açık<code>--renk-ana-acik</code></div></div>
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-ikincil)"></div><div class="b-renk__bilgi">İkincil<code>--renk-ikincil</code></div></div>
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-ikincil-koyu)"></div><div class="b-renk__bilgi">İkincil koyu<code>--renk-ikincil-koyu</code></div></div>
+      </div>
+      <h3>Nötr ve durum renkleri</h3>
+      <div class="b-grid">
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-metin)"></div><div class="b-renk__bilgi">Metin<code>--renk-metin</code></div></div>
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-metin-soluk)"></div><div class="b-renk__bilgi">Soluk metin<code>--renk-metin-soluk</code></div></div>
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-zemin)"></div><div class="b-renk__bilgi">Zemin<code>--renk-zemin</code></div></div>
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-yuzey)"></div><div class="b-renk__bilgi">Yüzey<code>--renk-yuzey</code></div></div>
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-cizgi)"></div><div class="b-renk__bilgi">Çizgi<code>--renk-cizgi</code></div></div>
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-basari)"></div><div class="b-renk__bilgi">Başarı<code>--renk-basari</code></div></div>
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-uyari)"></div><div class="b-renk__bilgi">Uyarı<code>--renk-uyari</code></div></div>
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-hata)"></div><div class="b-renk__bilgi">Hata<code>--renk-hata</code></div></div>
+        <div class="b-renk"><div class="b-renk__ornek" style="background: var(--renk-bilgi)"></div><div class="b-renk__bilgi">Bilgi / bağlantı<code>--renk-bilgi</code></div></div>
+      </div>
+
+      <h3>Program vurgu rengi</h3>
+      <div class="b-metin">
+        <p>
+          Her program <strong>tek bir</strong> vurgu rengi seçer ve bunu <code>bolum.css</code> dosyasının başında tanımlar.
+          Bu renk header’ın alt çizgisinde, logo işaretinde, program menüsünde, bölüm başlığı çizgilerinde ve
+          etiketlerde otomatik olarak görünür. Programınızı en çok bu renk ve kendi tasarım kararlarınız ayırt eder.
+        </p>
+      </div>
+<pre><code>:root {
+  --bolum-vurgu: #0f9d8a;          /* vurgu rengi                         */
+  --bolum-vurgu-acik: #ddf5f1;     /* çok açık tonu (etiket zeminleri)    */
+  --bolum-vurgu-metin: var(--renk-ters-metin); /* vurgu zemini üstündeki metin */
+}</code></pre>
+      <ul class="b-metin">
+        <li>Vurgu rengi beyaz zemin üzerinde en az <strong>3:1</strong> kontrast vermeli (çizgi, ikon, rozet gibi öğeler için).</li>
+        <li>Vurgu rengini metin rengi olarak kullanacaksanız beyaz zeminde <strong>4.5:1</strong> gerekir.</li>
+        <li><code>--bolum-vurgu-metin</code>, vurgu zeminli butonun yazı rengidir. Hangisi daha yüksek kontrast veriyorsa onu seçin.</li>
+        <li>Kontrastı tarayıcının geliştirici araçlarıyla ya da WebAIM Contrast Checker ile ölçebilirsiniz.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tipografi</h2>
+      <div class="b-ornek-kutu" style="flex-direction: column; align-items: flex-start;">
+        <p style="font-family: var(--font-baslik); font-size: var(--yazi-2xl); font-weight: 700; margin: 0; color: var(--renk-ana-koyu);">Başlık yazı tipi — Merriweather</p>
+        <p style="margin: 0;">Gövde yazı tipi — Source Sans 3. Uzun metinler, formlar, butonlar ve tablolar bu yazı tipiyle yazılır.</p>
+      </div>
+      <div class="b-tablo-kap">
+        <table class="b-tablo">
+          <thead><tr><th scope="col">Değişken</th><th scope="col">Kullanım</th><th scope="col">Örnek</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>--yazi-3xl</code></th><td>Sayfanın tek ana başlığı (h1 — program bandında)</td><td style="font-family: var(--font-baslik); font-size: var(--yazi-3xl); line-height: 1.1;">Aa</td></tr>
+            <tr><th scope="row"><code>--yazi-2xl</code></th><td>Bölüm başlıkları (h2), hero sloganı</td><td style="font-family: var(--font-baslik); font-size: var(--yazi-2xl);">Aa</td></tr>
+            <tr><th scope="row"><code>--yazi-xl</code></th><td>Öne çıkan alt başlıklar, istatistik rakamları</td><td style="font-family: var(--font-baslik); font-size: var(--yazi-xl);">Aa</td></tr>
+            <tr><th scope="row"><code>--yazi-l</code></th><td>Kart başlıkları (h3), giriş paragrafları</td><td style="font-size: var(--yazi-l);">Aa</td></tr>
+            <tr><th scope="row"><code>--yazi-m</code></th><td>Gövde metni (varsayılan)</td><td style="font-size: var(--yazi-m);">Aa</td></tr>
+            <tr><th scope="row"><code>--yazi-s</code></th><td>Kart açıklamaları, tablolar, form yardımları</td><td style="font-size: var(--yazi-s);">Aa</td></tr>
+            <tr><th scope="row"><code>--yazi-xs</code></th><td>Etiketler, tarih, dipnot (kısa metinler için)</td><td style="font-size: var(--yazi-xs);">Aa</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="b-metin" style="margin-top: var(--bosluk-m);">
+        Başlık hiyerarşisi: <code>&lt;h1&gt;</code> program bandında zaten var. <code>&lt;main&gt;</code> içinde
+        <code>&lt;h2&gt;</code> ile başlayın ve seviye atlamayın (h2 → h3 → h4).
+      </p>
+    </section>
+
+    <section>
+      <h2>Boşluk, köşe ve gölge</h2>
+      <div class="b-dogru-yanlis">
+        <div>
+          <h3>Boşluk ölçeği</h3>
+          <div class="b-olcek"><code>--bosluk-2xs</code><span class="b-olcek__cubuk" style="width: var(--bosluk-2xs)"></span> 4 px</div>
+          <div class="b-olcek"><code>--bosluk-xs</code><span class="b-olcek__cubuk" style="width: var(--bosluk-xs)"></span> 8 px</div>
+          <div class="b-olcek"><code>--bosluk-s</code><span class="b-olcek__cubuk" style="width: var(--bosluk-s)"></span> 12 px</div>
+          <div class="b-olcek"><code>--bosluk-m</code><span class="b-olcek__cubuk" style="width: var(--bosluk-m)"></span> 16 px</div>
+          <div class="b-olcek"><code>--bosluk-l</code><span class="b-olcek__cubuk" style="width: var(--bosluk-l)"></span> 24 px</div>
+          <div class="b-olcek"><code>--bosluk-xl</code><span class="b-olcek__cubuk" style="width: var(--bosluk-xl)"></span> 40 px</div>
+          <div class="b-olcek"><code>--bosluk-2xl</code><span class="b-olcek__cubuk" style="width: var(--bosluk-2xl)"></span> 64 px</div>
+        </div>
+        <div>
+          <h3>Köşe ve gölge</h3>
+          <div class="b-ornek-kutu">
+            <div style="width: 72px; height: 72px; background: var(--renk-zemin); border: 1px solid var(--renk-cizgi); border-radius: var(--kose-s);"></div>
+            <div style="width: 72px; height: 72px; background: var(--renk-zemin); border: 1px solid var(--renk-cizgi); border-radius: var(--kose-m);"></div>
+            <div style="width: 72px; height: 72px; background: var(--renk-zemin); border: 1px solid var(--renk-cizgi); border-radius: var(--kose-l);"></div>
+          </div>
+          <p><code>--kose-s</code> · <code>--kose-m</code> · <code>--kose-l</code> · <code>--kose-hap</code> (hap biçimi)</p>
+          <div class="b-ornek-kutu" style="background: var(--renk-zemin);">
+            <div style="width: 72px; height: 72px; border-radius: var(--kose-m); box-shadow: var(--golge-1);"></div>
+            <div style="width: 72px; height: 72px; border-radius: var(--kose-m); box-shadow: var(--golge-2);"></div>
+            <div style="width: 72px; height: 72px; border-radius: var(--kose-m); box-shadow: var(--golge-3);"></div>
+          </div>
+          <p><code>--golge-1</code> · <code>--golge-2</code> · <code>--golge-3</code></p>
+        </div>
+      </div>
+      <p class="b-metin">
+        Sabit boyutlar (ör. bir ikonun <code>48px</code> genişliği, bir görselin <code>aspect-ratio</code> değeri,
+        grid kolon genişliği <code>minmax(260px, 1fr)</code>) serbesttir. Kural, <strong>boşluk (margin, padding, gap),
+        yazı boyutu, köşe ve gölge</strong> değerleri içindir.
+      </p>
+    </section>
+
+    <section>
+      <h2>Bileşenler</h2>
+
+      <h3>Buton — <code>.k-buton</code></h3>
+      <div class="b-ornek-kutu">
+        <a class="k-buton" href="#">Birincil</a>
+        <a class="k-buton k-buton--vurgu" href="#">Vurgu</a>
+        <a class="k-buton k-buton--cizgi" href="#">Çizgili</a>
+        <a class="k-buton k-buton--kucuk" href="#">Küçük</a>
+      </div>
+<pre><code>&lt;a class="k-buton" href="#"&gt;Birincil&lt;/a&gt;
+&lt;a class="k-buton k-buton--vurgu" href="#"&gt;Vurgu&lt;/a&gt;
+&lt;button class="k-buton k-buton--cizgi" type="submit"&gt;Çizgili&lt;/button&gt;</code></pre>
+      <p class="b-metin" style="margin-top: var(--bosluk-s);">Sayfadaki <strong>bütün</strong> butonlar bu sınıfı kullanır. Konum, genişlik gibi ek düzen stilleri ekleyebilirsiniz; butonun rengini, köşesini ve yazı tipini değiştirmeyin.</p>
+
+      <h3>Kart — <code>.k-kart</code></h3>
+      <div class="b-grid" style="margin-bottom: var(--bosluk-l);">
+        <article class="k-kart">
+          <div class="k-kart__icerik">
+            <span class="k-etiket">Etiket</span>
+            <h4 style="margin-top: var(--bosluk-s);">Kart başlığı</h4>
+            <p style="margin: 0; font-size: var(--yazi-s); color: var(--renk-metin-soluk);">Kartlar beyaz zemin, ince çizgi ve hafif gölgeyle gelir. İçine istediğiniz düzeni kurabilirsiniz.</p>
+          </div>
+        </article>
+        <div>
+<pre><code>&lt;article class="k-kart p-kadro-kart"&gt;
+  &lt;img src="..." alt="..."&gt;
+  &lt;div class="k-kart__icerik"&gt;
+    ...
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+        </div>
+      </div>
+
+      <h3>Etiket — <code>.k-etiket</code> · Bilgi kutusu — <code>.k-bilgi-kutusu</code></h3>
+      <div class="b-ornek-kutu">
+        <span class="k-etiket">Program vurgusu</span>
+        <span class="k-etiket k-etiket--notr">Nötr</span>
+      </div>
+      <div class="k-bilgi-kutusu" style="margin-bottom: var(--bosluk-l);">
+        <strong>Bilgi kutusu:</strong> Önemli notlar, staj uyarıları ve hatırlatmalar için.
+      </div>
+
+      <h3>Bölüm ve bölüm başlığı — <code>.k-bolum</code> · <code>.k-bolum-basligi</code></h3>
+<pre><code>&lt;section class="k-bolum"&gt;            &lt;!-- zemin değişimi için: k-bolum k-bolum--yuzey --&gt;
+  &lt;div class="k-kapsayici"&gt;
+    &lt;header class="k-bolum-basligi"&gt;
+      &lt;h2&gt;Neler Öğreneceksiniz?&lt;/h2&gt;
+      &lt;p&gt;Kısa açıklama cümlesi.&lt;/p&gt;
+    &lt;/header&gt;
+    ...
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+    </section>
+
+    <section>
+      <h2>Kurallar</h2>
+      <div class="b-kurallar">
+
+        <div class="b-kural">
+          <h3>Kurumsal dosyalara dokunmayın</h3>
+          <p><code>kurumsal.css</code> dosyası ve HTML dosyalarındaki kurumsal alanlar (üst şerit, header, program bandı, footer) değiştirilmez. Yalnızca <code>[PROGRAM ADI]</code> yer tutucularını doldurun.</p>
+        </div>
+
+        <div class="b-kural">
+          <h3>Renkleri yalnızca değişkenlerle kullanın</h3>
+          <p><code>bolum.css</code> içinde renk kodu (<code>#hex</code>, <code>rgb()</code>, <code>hsl()</code>, <code>red</code>, <code>white</code>…) yazılmaz. Tek istisna dosyanın başındaki üç vurgu değişkenidir. Şeffaf bir ton gerekirse:</p>
+          <div class="b-dogru-yanlis">
+            <div><p class="b-dogru">✓ Doğru</p><pre><code>background: color-mix(in srgb,
+  var(--renk-ana) 15%, transparent);</code></pre></div>
+            <div><p class="b-yanlis">✗ Yanlış</p><pre><code>background: rgba(27, 58, 107, 0.15);
+color: #1b3a6b;</code></pre></div>
+          </div>
+        </div>
+
+        <div class="b-kural">
+          <h3>Yazı tipi, boyut, boşluk, köşe ve gölge değişkenlerden gelir</h3>
+          <div class="b-dogru-yanlis">
+            <div><p class="b-dogru">✓ Doğru</p><pre><code>.p-istatistik {
+  padding: var(--bosluk-l);
+  border-radius: var(--kose-m);
+  font-size: var(--yazi-xl);
+}</code></pre></div>
+            <div><p class="b-yanlis">✗ Yanlış</p><pre><code>.p-istatistik {
+  padding: 24px;
+  border-radius: 12px;
+  font-family: "Poppins";
+}</code></pre></div>
+          </div>
+        </div>
+
+        <div class="b-kural">
+          <h3>Butonlar için yalnızca <code>.k-buton</code></h3>
+          <p>Kendi buton stilinizi yazmayın. Varyantlar: <code>--vurgu</code>, <code>--cizgi</code>, <code>--kucuk</code>.</p>
+        </div>
+
+        <div class="b-kural">
+          <h3>Kendi sınıflarınız <code>p-</code> önekiyle başlar</h3>
+          <p><code>k-</code> ve <code>kurumsal-</code> önekleri kuruma ayrılmıştır. Kurumsal sınıfları kullanabilir ve kendi sınıfınızla birlikte genişletebilirsiniz (<code>class="k-kart p-etkinlik-kart"</code>), ama kurumsal sınıfları <code>bolum.css</code> içinde yeniden tanımlamayın.</p>
+        </div>
+
+        <div class="b-kural">
+          <h3><code>!important</code> yok, satır içi <code>style</code> yok</h3>
+          <p>Tüm stiller <code>bolum.css</code> dosyasında, özgüllük (specificity) savaşına girmeden yazılır.</p>
+        </div>
+
+        <div class="b-kural">
+          <h3>İçerik gerçekçi ve Türkçe olsun</h3>
+          <p>“Lorem ipsum” kullanılmaz. Programın resmi sayfası kaynak olarak kullanılabilir; kişi adları, ders kodları ve rakamlar kurgusal olabilir ama gerçekçi görünmelidir. Görseller telifsiz kaynaklardan (Unsplash, Pexels) veya yapay zeka ile üretilmiş olabilir; her görselin anlamlı bir <code>alt</code> metni olmalıdır.</p>
+        </div>
+
+        <div class="b-kural">
+          <h3>Kurumsal kimlik güncellenebilir</h3>
+          <p>Kurumlar kimliklerini zaman zaman yeniler. Proje süresince <code>kurumsal.css</code> dosyasının yeni bir sürümü yayımlanabilir. Bu durumda dosyayı değiştirip duyurudaki yeni kuralları sayfanıza uygulamanız beklenir. Yukarıdaki kurallara uyduysanız işinizin büyük kısmı kendiliğinden tamamlanır.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
